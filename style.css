@@ -1,0 +1,86 @@
+/* --- Global Styles --- */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-serif { font-family: 'Playfair Display', serif; }
+.font-montserrat { font-family: 'Montserrat', sans-serif; }
+
+/* --- Reveal States (GSAP handling) --- */
+/* Using visibility: hidden prevents FOUC. GSAP autoAlpha will handle visibility + opacity */
+.reveal-scroll,
+.reveal-scroll-item,
+.reveal-hero {
+  visibility: hidden;
+  will-change: transform, opacity;
+}
+
+/* --- Before/After Slider --- */
+#before-after-slider {
+  user-select: none;
+  touch-action: pan-y;
+}
+
+#slider-handle {
+  pointer-events: none;
+}
+
+/* --- Glassmorphism --- */
+.glass {
+  background: rgba(15, 20, 18, 0.45);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1B4332;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #0F291D;
+}
+
+/* --- Animations --- */
+@keyframes slowZoom {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.1); }
+}
+
+.animate-slow-zoom {
+  animation: slowZoom 20s linear infinite alternate;
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+  100% { transform: translateY(0px); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Fix pour éviter les sauts de snapping lors du redimensionnement */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+    scroll-snap-type: none;
+  }
+}
