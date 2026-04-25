@@ -1,6 +1,3 @@
-// Initialisation Icônes Lucide
-lucide.createIcons();
-
 // --- 1. Enregistrement GSAP & ScrollTrigger ---
 gsap.registerPlugin(ScrollTrigger);
 
@@ -189,3 +186,10 @@ galleryImages.forEach(img => {
     }
   });
 });
+
+// Initialisation Icônes Lucide en toute sécurité (à la fin pour ne pas bloquer GSAP si une icône n'est pas reconnue)
+try {
+  lucide.createIcons();
+} catch (error) {
+  console.error("Erreur lors de l'initialisation des icônes Lucide :", error);
+}
